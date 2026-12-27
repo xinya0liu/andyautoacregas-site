@@ -20,6 +20,7 @@
 - [加新章节（整块新内容）](#加新章节整块新内容)
 - [调品牌色](#调品牌色)
 - [改 Google 搜索显示的描述](#改-google-搜索显示的描述)
+- [看按钮点击次数](#看按钮点击次数)
 
 ---
 
@@ -348,6 +349,24 @@ const DESCRIPTION =
 
 同一个文件里的 `metadata.title` 是浏览器 tab 的标题 + Google 搜索结果的蓝色标题
 那一行，也可以改。
+
+---
+
+## 看按钮点击次数
+
+用 GoatCounter 统计（免费，不用 cookie，不记录顾客姓名、电话或短信内容）。
+
+**看数字**：打开 `https://andyautoacregas.goatcounter.com` 并登录。首页 `/` 那行是访客数，
+下面每个按钮一行：
+
+- `call-…` 电话按钮，`text-…` 短信按钮，`message-…` Messenger 按钮
+- 后半截是按钮位置，例如 `call-top-bar`、`text-service-regas`
+- 在筛选框输入 `call-` 可以只看电话
+
+点击不等于真的打通电话或发出短信。同一个访客短时间内重复点同一个按钮只算一次。
+
+- **关闭统计**：把 `goatcounterCode` 改回 `""`
+- **加新按钮**：在 `<a>` 上加 `{...countTap("call", "位置英文名")}`，参考 `app/page.tsx`
 
 ---
 

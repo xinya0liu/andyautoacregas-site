@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { PRICES, site } from "@/lib/site";
 import { localBusinessJsonLd } from "@/lib/schema";
+import { tapCounterScript } from "@/lib/taps";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -76,7 +78,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        {children}
+        {tapCounterScript && <Script {...tapCounterScript} />}
+      </body>
     </html>
   );
 }
