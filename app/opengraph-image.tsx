@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { site } from "@/lib/site";
+import { PRICES, site } from "@/lib/site";
 
 export const contentType = "image/png";
 export const size = { width: 1200, height: 630 };
@@ -84,7 +84,7 @@ export default async function OgImage() {
               display: "flex",
             }}
           />
-          Mobile · Brisbane · Logan · Gold Coast · 7 Days
+          {`Mobile · Brisbane · Logan · Gold Coast · ${site.hours.short}`}
         </div>
 
         {/* Wordmark */}
@@ -162,7 +162,7 @@ export default async function OgImage() {
             }}
           >
             <span style={{ color: "#fff" }}>ARCtick AU63933</span>
-            <span style={{ marginTop: 6 }}>From $140 · Open 7 days</span>
+            <span style={{ marginTop: 6 }}>{`From $${PRICES.regas} · ${site.hours.shareImage}`}</span>
           </div>
         </div>
 

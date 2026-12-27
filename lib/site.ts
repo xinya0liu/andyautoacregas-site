@@ -1,3 +1,100 @@
+// ─── Prices ────────────────────────────────────────────────────────────────
+// "From" prices in AUD. Every price on the page, in the meta tags, the share
+// image and the JSON-LD comes from here.
+export const PRICES = {
+  regas: 180,
+  systemCheck: 140,
+} as const;
+
+// ─── Opening hours ─────────────────────────────────────────────────────────
+// To switch hours, change this one line to another preset name below.
+const ACTIVE_HOURS: HoursPresetName = "sevenDays";
+
+type HoursPresetName = "sevenDays" | "weekdays";
+
+type Weekday =
+  | "Monday"
+  | "Tuesday"
+  | "Wednesday"
+  | "Thursday"
+  | "Friday"
+  | "Saturday"
+  | "Sunday";
+
+type HoursPreset = {
+  /** Short form: hero "Open" stat, photo badge, and the end of the "Mobile · Brisbane…" lines. */
+  short: string;
+  /** Rows in the Hours card. */
+  rows: { days: string; time: string }[];
+  /** Box under the Hours card. */
+  outsideHours: { heading: string; body: string };
+  /** Hours sentence in the meta description (Google / social previews). */
+  metaSentence: string;
+  /** Hours label on the generated share image. */
+  shareImage: string;
+  /** "Flexible Scheduling" benefit text. */
+  scheduling: string;
+  /** Opening hours for Google (JSON-LD), 24-hour times. Closed all day = 00:00 to 00:00. */
+  schema: { days: Weekday[]; opens: string; closes: string }[];
+};
+
+const HOURS_PRESETS: Record<HoursPresetName, HoursPreset> = {
+  // Preset 1: open 7 days, 7:00 AM – 9:00 PM
+  sevenDays: {
+    short: "7 Days",
+    rows: [{ days: "Open 7 Days", time: "7:00 AM – 9:00 PM" }],
+    outsideHours: {
+      heading: "Need it outside hours?",
+      body: "Early starts and late finishes available by booking — just call ahead.",
+    },
+    metaSentence: "Open 7 days, 7AM–9PM by booking.",
+    shareImage: "Open 7 days",
+    scheduling:
+      "Open 7 days. 7:00 AM – 9:00 PM by booking — early starts, late finishes, weekends.",
+    schema: [
+      {
+        days: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "07:00",
+        closes: "21:00",
+      },
+    ],
+  },
+  // Preset 2: Monday–Friday 8:00 AM – 6:00 PM, weekend closed
+  weekdays: {
+    short: "Mon–Fri",
+    rows: [
+      { days: "Monday–Friday", time: "8:00 AM – 6:00 PM" },
+      { days: "Saturday & Sunday", time: "Closed" },
+    ],
+    outsideHours: {
+      heading: "Need it outside hours?",
+      body: "Early starts and late finishes available Monday to Friday by booking — just call ahead.",
+    },
+    metaSentence: "Open Monday–Friday, 8AM–6PM by booking.",
+    shareImage: "Open Mon–Fri",
+    scheduling:
+      "Open Monday to Friday. 8:00 AM – 6:00 PM by booking — early starts and late finishes.",
+    schema: [
+      {
+        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "08:00",
+        closes: "18:00",
+      },
+      { days: ["Saturday", "Sunday"], opens: "00:00", closes: "00:00" },
+    ],
+  },
+};
+
+const activeHours = HOURS_PRESETS[ACTIVE_HOURS];
+
 export const site = {
   name: "Andy Auto Regas",
   longName: "Andy Auto Regas Mobile Service",
@@ -78,24 +175,20 @@ export const site = {
       { title: "Transparent Pricing", body: "Quote first, fix after" },
     ],
   },
-  hours: [
-    { days: "Open 7 Days", time: "7:00 AM – 9:00 PM" },
-  ],
-  // Extended availability note shown separately on site
-  extendedHours:
-    "Early starts and late finishes available by booking — just call ahead.",
+  // Set by ACTIVE_HOURS at the top of this file.
+  hours: activeHours,
   services: [
     {
       slug: "regas",
       name: "AC Regas Service",
-      price: "From $140",
+      price: `From $${PRICES.regas}`,
       blurb:
         "Full regas with high-grade refrigerant. Most jobs done on-site in 30–45 minutes.",
     },
     {
       slug: "check",
       name: "AC System Check",
-      price: "From $100",
+      price: `From $${PRICES.systemCheck}`,
       blurb:
         "Diagnose weak cooling, leaks, bad smells or noisy compressors before you spend on a regas.",
     },
@@ -130,7 +223,7 @@ export const site = {
     },
     {
       title: "Flexible Scheduling",
-      body: "Open 7 days. 6:00 AM – 9:00 PM by booking — early starts, late finishes, weekends.",
+      body: activeHours.scheduling,
     },
   ],
   areas: [
