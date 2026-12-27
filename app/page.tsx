@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { site, telHref, smsQuoteHref, COPYRIGHT_YEAR } from "@/lib/site";
+import { countTap } from "@/lib/taps";
 
 export const metadata = { title: site.tagline };
 
@@ -233,6 +234,7 @@ export default function Home() {
           </div>
           <a
             href={telHref}
+            {...countTap("call", "top bar")}
             className="group inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-black text-[#013A69] shadow shrink-0"
             style={{ background: YELLOW }}
           >
@@ -279,6 +281,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={smsQuoteHref}
+                {...countTap("text", "hero")}
                 className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-black text-[#013A69] shadow-lg hover:brightness-105 transition"
                 style={{ background: YELLOW }}
               >
@@ -287,6 +290,7 @@ export default function Home() {
               </a>
               <a
                 href={telHref}
+                {...countTap("call", "hero")}
                 className="inline-flex items-center gap-2 rounded-full border-2 border-white/40 px-6 py-3 font-bold hover:bg-white/10 transition"
               >
                 <PhoneIcon className="h-5 w-5" />
@@ -295,6 +299,7 @@ export default function Home() {
               {(hasMessenger || hasFb) && (
                 <a
                   href={site.social.messenger || site.social.facebook}
+                  {...countTap("message", "hero")}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border-2 border-white/40 px-6 py-3 font-bold hover:bg-white/10 transition"
@@ -466,6 +471,7 @@ export default function Home() {
           </div>
           <a
             href={telHref}
+            {...countTap("call", "services heading")}
             className="inline-flex items-center gap-2 rounded-full px-5 py-2 font-black text-[#013A69] hover:brightness-105 transition"
             style={{ background: YELLOW }}
           >
@@ -492,6 +498,7 @@ export default function Home() {
               <p className="mt-3 text-slate-600 leading-relaxed flex-1">{s.blurb}</p>
               <a
                 href={smsQuoteHref}
+                {...countTap("text", `service ${s.slug}`)}
                 className="mt-5 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-black text-[#013A69] shadow-md hover:brightness-105 hover:shadow-lg transition w-full"
                 style={{ background: YELLOW }}
               >
@@ -661,6 +668,7 @@ export default function Home() {
               </div>
               <a
                 href={telHref}
+                {...countTap("call", "about Andy")}
                 className="mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-black text-[#013A69] hover:brightness-105 transition"
                 style={{ background: YELLOW }}
               >
@@ -917,6 +925,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={smsQuoteHref}
+                {...countTap("text", "bottom section")}
                 className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-black text-white shadow-lg hover:brightness-110 transition"
                 style={{ background: `linear-gradient(90deg, ${NAVY_FROM} 0%, ${NAVY_TO} 100%)` }}
               >
@@ -925,6 +934,7 @@ export default function Home() {
               </a>
               <a
                 href={telHref}
+                {...countTap("call", "bottom section")}
                 className="inline-flex items-center gap-2 rounded-full border-2 px-6 py-3 font-black hover:bg-black/5 transition"
                 style={{ borderColor: NAVY_TO, color: NAVY_TO }}
               >
@@ -934,6 +944,7 @@ export default function Home() {
               {(hasMessenger || hasFb) && (
                 <a
                   href={site.social.messenger || site.social.facebook}
+                  {...countTap("message", "bottom section")}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border-2 px-6 py-3 font-black hover:bg-black/5 transition"
@@ -954,6 +965,7 @@ export default function Home() {
                   <a
                     key={label}
                     href={href}
+                    {...(label === "Messenger" ? countTap("message", "social row") : {})}
                     aria-label={label}
                     target="_blank"
                     rel="noreferrer"
@@ -1021,6 +1033,7 @@ export default function Home() {
             <div className="flex md:justify-end gap-2">
               <a
                 href={telHref}
+                {...countTap("call", "footer")}
                 aria-label="Call"
                 className="h-9 w-9 rounded-full grid place-items-center bg-white/10 hover:bg-white/20 transition"
               >
@@ -1030,6 +1043,7 @@ export default function Home() {
                 <a
                   key={label}
                   href={href}
+                  {...(label === "Messenger" ? countTap("message", "footer") : {})}
                   aria-label={label}
                   target="_blank"
                   rel="noreferrer"

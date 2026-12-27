@@ -180,6 +180,9 @@ export const site = {
     googleMap: "https://maps.app.goo.gl/dYg1VcqxV72SwBXT6",
     messenger: "https://m.me/andy.auto.ac.regas",
   },
+  // Button-tap counting (GoatCounter). This is the part before ".goatcounter.com"
+  // in the address of your numbers page. Leave as "" to switch counting off.
+  goatcounterCode: "",
 } as const;
 
 export const telHref = `tel:+61${site.phoneDigits.slice(1)}`;
