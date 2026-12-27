@@ -101,7 +101,7 @@ const ACTIVE_HOURS: HoursPresetName = "sevenDays";
 
 | 预设 | 时间 |
 |---|---|
-| `"sevenDays"` | 每天 7:00 AM – 9:00 PM |
+| `"sevenDays"` | 每天 8:00 AM – 5:00 PM |
 | `"weekdays"` | 周一至周五 8:00 AM – 6:00 PM，周六周日休息 |
 
 页面上所有营业时间文字、Google 描述、分享预览图、Schema.org 会一起更新。

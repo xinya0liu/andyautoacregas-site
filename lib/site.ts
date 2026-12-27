@@ -39,18 +39,18 @@ type HoursPreset = {
 };
 
 const HOURS_PRESETS: Record<HoursPresetName, HoursPreset> = {
-  // Preset 1: open 7 days, 7:00 AM – 9:00 PM
+  // Preset 1: open 7 days, 8:00 AM – 5:00 PM
   sevenDays: {
     short: "7 Days",
-    rows: [{ days: "Open 7 Days", time: "7:00 AM – 9:00 PM" }],
+    rows: [{ days: "Open 7 Days", time: "8:00 AM – 5:00 PM" }],
     outsideHours: {
       heading: "Need it outside hours?",
       body: "Early starts and late finishes available by booking — just call ahead.",
     },
-    metaSentence: "Open 7 days, 7AM–9PM by booking.",
+    metaSentence: "Open 7 days, 8AM–5PM by booking.",
     shareImage: "Open 7 days",
     scheduling:
-      "Open 7 days. 7:00 AM – 9:00 PM by booking — early starts, late finishes, weekends.",
+      "Open 7 days. 8:00 AM – 5:00 PM by booking — early starts, late finishes, weekends.",
     schema: [
       {
         days: [
@@ -62,8 +62,8 @@ const HOURS_PRESETS: Record<HoursPresetName, HoursPreset> = {
           "Saturday",
           "Sunday",
         ],
-        opens: "07:00",
-        closes: "21:00",
+        opens: "08:00",
+        closes: "17:00",
       },
     ],
   },
