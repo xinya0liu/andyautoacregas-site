@@ -188,34 +188,25 @@ benefits: [
 
 ---
 
-## 改"On the Job"照片格 / 加真实照片视频
+## 改"On the Job"照片 / 视频
 
-**现状**：目前是 6 格空占位（深蓝色底 + 一句 "photo / video coming"）。
+**现状**：1 个视频（第一格）+ 17 张实拍照片，全部在 `app/page.tsx` 的 `workGallery` 数组里。
 
-**改成真实照片**：
+**加或换照片**：
 
-1. 把照片放到 `public/work/` 下（文件夹不存在就新建）。文件名随便，建议
-   `regas-01.jpg` 这种，别用中文/空格。
-2. 打开 `app/page.tsx`，找 `workGallery` 数组：
+1. 把照片放到 `public/work-fb/` 下。文件名别用中文/空格。
+2. 在 `workGallery` 里加一行（或改已有那行），顺序就是页面上的顺序：
    ```ts
-   const workGallery = [
-     { tag: "On-site regas", label: "Driveway service" },
-     // ...
-   ];
+   { src: "/work-fb/18-new-photo.jpg", label: "Toyota Corolla · driveway" },
    ```
-3. 改成：
-   ```ts
-   const workGallery = [
-     { tag: "On-site regas", label: "Driveway service", image: "/work/regas-01.jpg" },
-     // ...
-   ];
-   ```
-4. 再找到渲染这块的 JSX（搜 `workGallery.map`），把目前的占位 `<div>` 改成
-   `<img src={item.image} className="w-full h-full object-cover" />`。
+   照片裁切位置不对时加 `focal`，例如 `focal: "top"`。
 
-视频类似，用 `<video src="/work/xxx.mp4" autoPlay muted loop playsInline />`。
+**换视频**：替换 `public/work/andy-voiceover.mp4` 和封面 `public/work/andy-voiceover-poster.jpg`。
+上传前先压缩（保持 1080×1920，声音不变）：
 
-> ✋ 这一步需要改一点 JSX，不是改数据。你把照片放好，告诉我一声我 5 分钟改完。
+```bash
+ffmpeg -i 原视频.mp4 -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -c:a copy -movflags +faststart andy-voiceover.mp4
+```
 
 ---
 
