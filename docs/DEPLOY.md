@@ -9,7 +9,7 @@ GitHub (xinya0liu/andyautoacregas-site)
     ↓ webhook 触发
 Vercel 自动构建（~1-2 分钟）
     ↓
-andyautoacregas-site.vercel.app   ← 新版本上线
+www.andyautoacregas.com.au   ← 新版本上线
 ```
 
 **不需要**手动跑 `vercel --prod` 或在 Vercel 后台点任何按钮。GitHub 集成在
@@ -17,8 +17,10 @@ andyautoacregas-site.vercel.app   ← 新版本上线
 
 ## 当前状态
 
-- **临时生产域名**：<https://andyautoacregas-site.vercel.app>
-- **真实域名**：`andyautoacregas.com.au` —— 当前仍指向旧的 Netlify 静态站，待迁移
+- **正式域名**：<https://www.andyautoacregas.com.au>（2026-12-28 核实：由 Vercel 提供服务）
+- **不带 www**：`andyautoacregas.com.au` 会 308 跳转到 `www`
+- **DNS**：nameserver 是 `ns1.vercel-dns.com` / `ns2.vercel-dns.com`，所有记录在 Vercel 管理
+- **Vercel 自带域名**：<https://andyautoacregas-site.vercel.app>
 - **Vercel 项目**：`xinyaliuau-8060s-projects/andyautoacregas-site`
 - **Dashboard**：<https://vercel.com/xinyaliuau-8060s-projects/andyautoacregas-site>
 
@@ -85,76 +87,35 @@ git push --force origin main    # ⚠️ 强推主分支，上一步 reset 过�
 > ⚠️ `--force` 要小心。只在你**确定**没人正在同一分支上工作时用。
 > 通常 `git revert` 更安全，它是加一个"撤销 commit"而不是改写历史。
 
-## 接真实域名 `andyautoacregas.com.au`
+## 域名 `andyautoacregas.com.au`
 
-**目标**：把 `andyautoacregas.com.au` 从 Netlify 迁到 Vercel，零停机。
+域名已经从 Netlify 迁到 Vercel，nameserver 也交给了 Vercel，不需要再迁移。
 
-### 步骤
+- **改 DNS 记录**：在 Vercel Dashboard → Domains → `andyautoacregas.com.au`。
+  在 Netlify 或注册商那里改记录不会生效。
+- **SSL 证书**：Vercel 自动签发和续期。
+- **不要删**根域名上的 `google-site-verification` TXT 记录，Google Search Console 靠它验证域名。
+- 目前没有 MX 记录，也就是说这个域名收不了邮件。以后要开 `@andyautoacregas.com.au`
+  邮箱，先在 Vercel 加 MX 记录。
 
-**1. 在 Vercel 里声明域名**
-
-```bash
-vercel domains add andyautoacregas.com.au
-```
-
-或 Dashboard → Project Settings → Domains → Add → 输入域名。
-
-Vercel 会显示两种配置方式：
-- **方式 A（推荐）**：A record 指向 Vercel IP
-- **方式 B**：nameserver 完全交给 Vercel（Vercel 接管所有 DNS，包括 MX 等）
-
-### 2. 确定域名在哪里管
-
-查一下 `andyautoacregas.com.au` 的 nameserver 现在指哪里：
+### 验证域名指向
 
 ```bash
-dig +short NS andyautoacregas.com.au
+dig +short NS andyautoacregas.com.au               # ns1.vercel-dns.com. / ns2.vercel-dns.com.
+curl -sI https://andyautoacregas.com.au | head -5  # 308，location 是 www，server: Vercel
+curl -sI https://www.andyautoacregas.com.au | head -5  # 200，server: Vercel
 ```
 
-通常会看到 Netlify / Cloudflare / 注册商（Crazy Domains、GoDaddy 等）的 nameserver。
+A 记录的 IP 由 Vercel 分配，可能会变，以 nameserver 和 `server: Vercel` 为准。
 
-### 3. 改 DNS 记录（方式 A）
+### 旧的 Netlify 站
 
-在管理 DNS 的那个地方（Netlify 或注册商），把 `A` 记录指向 Vercel 给出的 IP。
-通常是：
+域名已不经过 Netlify。原站在 Netlify 后台是否还在运行**尚未确认**（需要登录 Netlify 查看）。
+下架前先确认那边没有别的东西在用。
 
-```
-@       A      76.76.21.21        # Vercel 的 Anycast IP
-www     CNAME  cname.vercel-dns.com.
-```
+### 代码里的域名
 
-**先改 A 记录**，不要改 nameserver。这样原来 Netlify 的 CNAME/MX/其他记录（比如
-邮件转发）都保留。
-
-### 4. 等 DNS 生效 + Vercel 自动签 SSL
-
-DNS 全球生效通常 5-60 分钟。Vercel 看到 A 记录指过来了会自动签 Let's Encrypt
-证书。Dashboard 里域名旁边变 ✅ 就是好了。
-
-验证：
-
-```bash
-dig +short andyautoacregas.com.au     # 应该返回 76.76.21.21
-curl -sI https://andyautoacregas.com.au | head -5   # 应该是 Vercel 返回的 HTTP/2 200
-```
-
-### 5. 兜底期
-
-Netlify 老站**不要立刻删**。保留 1 周观察：
-- Google Search Console 看搜索抓取有没有问题
-- 自己手机、朋友手机访问几次确认稳定
-- 跑一次 Lighthouse 看性能分
-
-1 周后确认一切 OK，才去 Netlify 后台停掉那个站。
-
-### 6. 更新代码里的 URL 引用
-
-部分地方硬编码了 vercel URL，迁完改成真实域名：
-
-- `app/layout.tsx` 顶部 `SITE_URL` 常量
-- `lib/schema.ts` 顶部 `SITE_URL` 常量
-- `README.md` 的"生产地址"
-- `docs/DEPLOY.md` 这里
+`app/layout.tsx` 和 `lib/schema.ts` 顶部的 `SITE_URL` 已是 `https://andyautoacregas.com.au`。
 
 ## 紧急情况
 
