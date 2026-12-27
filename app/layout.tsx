@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import { site } from "@/lib/site";
+import { PRICES, site } from "@/lib/site";
 import { localBusinessJsonLd } from "@/lib/schema";
 import { tapCounterScript } from "@/lib/taps";
 
@@ -13,7 +13,7 @@ const inter = Inter({
 
 const SITE_URL = "https://andyautoacregas.com.au";
 const DESCRIPTION =
-  "Mobile car AC regas, system check and repair across Brisbane, Logan, Greenbank, Redland Bay and the northern Gold Coast. From $140, on-site in 30–45 minutes. Open 7 days, 6AM–9PM by booking. ARCtick licensed (AU63933).";
+  `Mobile car AC regas, system check and repair across Brisbane, Logan, Greenbank, Redland Bay and the northern Gold Coast. From $${PRICES.regas}, on-site in 30–45 minutes. ${site.hours.metaSentence} ARCtick licensed (AU63933).`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -40,12 +40,12 @@ export const metadata: Metadata = {
     locale: "en_AU",
     url: SITE_URL,
     siteName: site.longName,
-    title: `${site.longName} — Mobile AC Regas · Brisbane · Gold Coast · from $140`,
+    title: `${site.longName} — Mobile AC Regas · Brisbane · Gold Coast · from $${PRICES.regas}`,
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.longName} — Mobile AC Regas · Brisbane · Gold Coast · from $140`,
+    title: `${site.longName} — Mobile AC Regas · Brisbane · Gold Coast · from $${PRICES.regas}`,
     description: DESCRIPTION,
   },
   robots: {

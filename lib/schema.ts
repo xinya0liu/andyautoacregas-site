@@ -20,22 +20,12 @@ export function localBusinessJsonLd() {
     },
   }));
 
-  const openingHours = [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
-      opens: "07:00",
-      closes: "21:00",
-    },
-  ];
+  const openingHours = site.hours.schema.map((h) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: h.days,
+    opens: h.opens,
+    closes: h.closes,
+  }));
 
   const sameAs = [
     site.social.facebook,
