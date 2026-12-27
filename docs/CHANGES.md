@@ -42,17 +42,18 @@ phoneDigits: "0478701289",  // 只有数字，拨号链接用
 
 **文件**：`lib/site.ts`
 
+**改价格**：只改文件最上面的 `PRICES`，写数字，不带 `$`：
+
 ```ts
-services: [
-  {
-    slug: "regas",            // 数据库 id，不要动
-    name: "AC Regas Service",
-    price: "From $140",       // 想改价格就改这里
-    blurb: "Full regas ...",  // 服务描述
-  },
-  // ... 其他
-],
+export const PRICES = {
+  regas: 180,         // AC Regas Service
+  systemCheck: 140,   // AC System Check
+} as const;
 ```
+
+首屏数字、服务卡片、Google 描述、分享预览图、Schema.org 会一起更新。
+
+**改服务描述**：改同一文件里 `services` 对应那一项的 `name` / `blurb`。
 
 **加新服务**：复制一整个 `{ ... }`，改 slug（英文短名，必须唯一）、name、
 price、blurb，粘到数组里。首页会自动多出一张卡。
@@ -91,23 +92,23 @@ areas: [
 
 **文件**：`lib/site.ts`
 
-两处：
+营业时间有两套预设，切换只改文件顶部这一行：
 
 ```ts
-hours: [
-  { days: "Monday – Friday", time: "8:00 AM – 6:00 PM" },
-  { days: "Saturday – Sunday", time: "8:00 AM – 5:00 PM" },
-],
-extendedHours: "Open 7 days. Can do 6:00 AM – 9:00 PM by booking — just call ahead.",
+const ACTIVE_HOURS: HoursPresetName = "sevenDays";
 ```
 
-**hours** 是展示用的卡片数据。
+| 预设 | 时间 |
+|---|---|
+| `"sevenDays"` | 每天 7:00 AM – 9:00 PM |
+| `"weekdays"` | 周一至周五 8:00 AM – 6:00 PM，周六周日休息 |
 
-**extendedHours** 是 Hours 卡片下面的蓝色小提示。
+页面上所有营业时间文字、Google 描述、分享预览图、Schema.org 会一起更新。
 
-> 📅 改了之后也要改 Schema.org 里的时间（`lib/schema.ts` 的
-> `openingHoursSpecification` 段，用 24 小时格式 `opens:"08:00"` `closes:"18:00"`）。
-> 这两个要对齐，否则 Google Maps 的"营业中/已打烊"会显示错。
+**改某套预设的文字或时间**：改 `HOURS_PRESETS` 里对应那一套。
+
+> 📅 `rows` 是页面显示的时间，`schema` 是给 Google 的 24 小时格式，
+> 同一套里这两个要对齐。
 
 ---
 

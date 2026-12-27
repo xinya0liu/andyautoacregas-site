@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { site, telHref, smsQuoteHref, COPYRIGHT_YEAR } from "@/lib/site";
+import { PRICES, site, telHref, smsQuoteHref, COPYRIGHT_YEAR } from "@/lib/site";
 
 export const metadata = { title: site.tagline };
 
@@ -215,7 +215,7 @@ export default function Home() {
                 ANDY AUTO AC REGAS
               </div>
               <div className="text-[11px] tracking-[0.2em] uppercase mt-1" style={{ color: YELLOW }}>
-                Mobile · Brisbane · Logan · Gold Coast · 7 Days
+                Mobile · Brisbane · Logan · Gold Coast · {site.hours.short}
               </div>
             </div>
             {/* ARC licence pill — highest-value trust signal per competitor research */}
@@ -326,7 +326,7 @@ export default function Home() {
                   className="mt-1 text-2xl md:text-3xl font-black"
                   style={{ color: YELLOW }}
                 >
-                  $140
+                  ${PRICES.regas}
                 </div>
               </div>
               <div
@@ -351,7 +351,7 @@ export default function Home() {
                   className="mt-1 text-2xl md:text-3xl font-black"
                   style={{ color: YELLOW }}
                 >
-                  7 Days
+                  {site.hours.short}
                 </div>
               </div>
             </div>
@@ -394,7 +394,7 @@ export default function Home() {
                       Service
                     </div>
                     <div className="mt-1 text-[9px] font-black uppercase tracking-[0.2em]">
-                      7 Days
+                      {site.hours.short}
                     </div>
                   </div>
                 </div>
@@ -974,13 +974,13 @@ export default function Home() {
               Hours
             </div>
             <div className="mt-4 space-y-3">
-              {site.hours.map((h) => (
+              {site.hours.rows.map((h) => (
                 <div
                   key={h.days}
-                  className="flex justify-between border-b border-black/10 pb-3 last:border-none"
+                  className="flex justify-between gap-3 border-b border-black/10 pb-3 last:border-none"
                 >
                   <span style={{ color: NAVY_TO }}>{h.days}</span>
-                  <span className="font-black" style={{ color: NAVY_FROM }}>{h.time}</span>
+                  <span className="font-black whitespace-nowrap" style={{ color: NAVY_FROM }}>{h.time}</span>
                 </div>
               ))}
             </div>
@@ -989,9 +989,9 @@ export default function Home() {
               style={{ background: `${NAVY_FROM}10`, color: NAVY_TO }}
             >
               <span className="font-black uppercase tracking-widest text-xs" style={{ color: NAVY_FROM }}>
-                Need it outside hours?
+                {site.hours.outsideHours.heading}
               </span>
-              <div className="mt-1">{site.extendedHours}</div>
+              <div className="mt-1">{site.hours.outsideHours.body}</div>
             </div>
           </div>
         </div>
@@ -1049,7 +1049,7 @@ export default function Home() {
         <div className="border-t border-white/10">
           <div className="mx-auto max-w-6xl px-6 py-4 text-xs text-blue-200 flex flex-wrap justify-between gap-3">
             <span>© {COPYRIGHT_YEAR} {site.longName}</span>
-            <span>Mobile across Brisbane · Logan · Gold Coast · 7 Days</span>
+            <span>Mobile across Brisbane · Logan · Gold Coast · {site.hours.short}</span>
           </div>
         </div>
       </footer>
