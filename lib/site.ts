@@ -275,7 +275,7 @@ export const site = {
   },
   // Button-tap counting (GoatCounter). This is the part before ".goatcounter.com"
   // in the address of your numbers page. Leave as "" to switch counting off.
-  goatcounterCode: "",
+  goatcounterCode: "andyautoacregas",
 } as const;
 
 export const telHref = `tel:+61${site.phoneDigits.slice(1)}`;

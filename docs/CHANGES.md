@@ -356,12 +356,7 @@ const DESCRIPTION =
 
 用 GoatCounter 统计（免费，不用 cookie，不记录顾客姓名、电话或短信内容）。
 
-**第一次开启**：
-
-1. 在 <https://www.goatcounter.com> 注册，选一个 code，例如 `andyautoregas`
-2. 把这个 code 填进 `lib/site.ts` 的 `goatcounterCode: ""`，然后发布
-
-**看数字**：打开 `https://<你的 code>.goatcounter.com` 并登录。首页 `/` 那行是访客数，
+**看数字**：打开 `https://andyautoacregas.goatcounter.com` 并登录。首页 `/` 那行是访客数，
 下面每个按钮一行：
 
 - `call-…` 电话按钮，`text-…` 短信按钮，`message-…` Messenger 按钮
