@@ -33,16 +33,20 @@ export function localBusinessJsonLd() {
     site.social.googleMap,
   ].filter(Boolean);
 
-  const areaServed = site.areas.flatMap((a) =>
-    a.suburbs.map((s) => ({
-      "@type": "City",
-      name: s,
-      containedInPlace: {
-        "@type": "AdministrativeArea",
-        name: "Queensland",
-      },
-    }))
-  );
+  const containedInPlace = {
+    "@type": "AdministrativeArea",
+    name: "Queensland",
+  };
+  const areaServed = [
+    ...["Brisbane South", "Logan", "Northern Gold Coast"].map((name) => ({
+      "@type": "Place",
+      name,
+      containedInPlace,
+    })),
+    ...site.areas.flatMap((a) =>
+      a.suburbs.map((name) => ({ "@type": "City", name, containedInPlace }))
+    ),
+  ];
 
   return {
     "@context": "https://schema.org",

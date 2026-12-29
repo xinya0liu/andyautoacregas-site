@@ -98,7 +98,7 @@ const activeHours = HOURS_PRESETS[ACTIVE_HOURS];
 export const site = {
   name: "Andy Auto Regas",
   longName: "Andy Auto Regas Mobile Service",
-  tagline: "Professional Mobile AC Regas Service in Brisbane, Logan & Gold Coast",
+  tagline: "Professional Mobile AC Regas Service in Brisbane South, Logan & Northern Gold Coast",
   phone: "0478 701 289",
   phoneDigits: "0478701289",
   // Trust signals the owner wants reinforced above the fold.

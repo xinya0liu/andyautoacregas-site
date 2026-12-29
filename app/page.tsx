@@ -216,7 +216,7 @@ export default function Home() {
                 ANDY AUTO AC REGAS
               </div>
               <div className="text-[11px] tracking-[0.2em] uppercase mt-1" style={{ color: YELLOW }}>
-                Mobile · Brisbane · Logan · Gold Coast · {site.hours.short}
+                Mobile · Brisbane South · Logan · Northern Gold Coast · {site.hours.short}
               </div>
             </div>
             {/* ARC licence pill — highest-value trust signal per competitor research */}
@@ -272,7 +272,7 @@ export default function Home() {
               className="mt-4 text-xl md:text-2xl font-black uppercase tracking-tight"
               style={{ color: YELLOW }}
             >
-              Across Brisbane, Gold Coast and Logan.
+              Across Brisbane South, Logan and the Northern Gold Coast.
             </div>
             <p className="mt-5 text-lg text-blue-100 max-w-xl leading-relaxed">
               Fully mobile car AC regas, diagnostics and repair — we come to
@@ -1063,7 +1063,7 @@ export default function Home() {
         <div className="border-t border-white/10">
           <div className="mx-auto max-w-6xl px-6 py-4 text-xs text-blue-200 flex flex-wrap justify-between gap-3">
             <span>© {COPYRIGHT_YEAR} {site.longName}</span>
-            <span>Mobile across Brisbane · Logan · Gold Coast · {site.hours.short}</span>
+            <span>Mobile across Brisbane South · Logan · Northern Gold Coast · {site.hours.short}</span>
           </div>
         </div>
       </footer>

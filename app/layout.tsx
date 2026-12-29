@@ -13,12 +13,12 @@ const inter = Inter({
 
 const SITE_URL = "https://andyautoacregas.com.au";
 const DESCRIPTION =
-  `Mobile car AC regas, system check and repair across Brisbane, Logan, Greenbank, Redland Bay and the northern Gold Coast. From $${PRICES.regas}, on-site in 30–45 minutes. ${site.hours.metaSentence} ARCtick licensed (AU63933).`;
+  `Mobile car AC regas, system check and repair across Brisbane South, Logan, Greenbank, Redland Bay and the Northern Gold Coast. From $${PRICES.regas}, on-site in 30–45 minutes. ${site.hours.metaSentence} ARCtick licensed (AU63933).`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${site.longName} — Mobile AC Regas Brisbane, Logan & Gold Coast`,
+    default: `${site.longName} — Mobile AC Regas Brisbane South, Logan & Northern Gold Coast`,
     template: `%s · ${site.name}`,
   },
   description: DESCRIPTION,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     "car ac regas brisbane",
     "mobile ac regas",
     "logan car aircon",
-    "gold coast car aircon repair",
+    "northern gold coast car aircon repair",
     "car air conditioning",
     "arctick licensed",
     "automotive ac repair",
@@ -40,12 +40,12 @@ export const metadata: Metadata = {
     locale: "en_AU",
     url: SITE_URL,
     siteName: site.longName,
-    title: `${site.longName} — Mobile AC Regas · Brisbane · Gold Coast · from $${PRICES.regas}`,
+    title: `${site.longName} — Mobile AC Regas · Brisbane South · Logan · Northern Gold Coast · from $${PRICES.regas}`,
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.longName} — Mobile AC Regas · Brisbane · Gold Coast · from $${PRICES.regas}`,
+    title: `${site.longName} — Mobile AC Regas · Brisbane South · Logan · Northern Gold Coast · from $${PRICES.regas}`,
     description: DESCRIPTION,
   },
   robots: {

@@ -10,7 +10,7 @@ GitHub：<https://github.com/xinya0liu/andyautoacregas-site>
 ## 这是什么
 
 Andy Auto AC Regas 的官网（已取代 Netlify 上原来的静态站）。移动上门汽车空调服务，覆盖
-Brisbane、Logan、Gold Coast North 等地。
+Brisbane South、Logan、Northern Gold Coast 等地。
 
 品牌视觉和现有的车贴、engine bay sticker、圆形 logo 完全一致（配色从
 `andy_auto_engine_bay_sticker_EDITABLE.svg` 直接取色）。
