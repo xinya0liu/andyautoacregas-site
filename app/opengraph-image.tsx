@@ -3,7 +3,7 @@ import { PRICES, site } from "@/lib/site";
 
 export const contentType = "image/png";
 export const size = { width: 1200, height: 630 };
-export const alt = `${site.longName} — Mobile AC Regas Brisbane, Logan & Gold Coast`;
+export const alt = `${site.longName} — Mobile AC Regas Brisbane South, Logan & Northern Gold Coast`;
 
 const NAVY_FROM = "#01579B";
 const NAVY_TO = "#013A69";
@@ -71,7 +71,7 @@ export default async function OgImage() {
             gap: 14,
             fontSize: 22,
             textTransform: "uppercase",
-            letterSpacing: "0.3em",
+            letterSpacing: "0.16em",
             color: YELLOW,
             fontWeight: 900,
           }}
@@ -84,7 +84,7 @@ export default async function OgImage() {
               display: "flex",
             }}
           />
-          {`Mobile · Brisbane · Logan · Gold Coast · ${site.hours.short}`}
+          {`Mobile · Brisbane South · Logan · Northern Gold Coast · ${site.hours.short}`}
         </div>
 
         {/* Wordmark */}

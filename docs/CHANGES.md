@@ -328,7 +328,7 @@ const YELLOW_DARK = "#F7B200";
 
 ```ts
 const DESCRIPTION =
-  "Mobile car AC regas, system check and repair across Brisbane, Logan, ...";
+  "Mobile car AC regas, system check and repair across Brisbane South, Logan, ...";
 ```
 
 这段话是：
